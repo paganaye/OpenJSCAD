@@ -1,10 +1,10 @@
-.jscad1{
+.jscad1 {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.jscad2{
+.jscad2 {
   position: relative;
   width: 1200px;
   height: 700px;
@@ -17,7 +17,7 @@
   height: 100%;
 }
 
-html{
+html {
   height: 100%;
 }
 
@@ -59,14 +59,7 @@ body {
 }
 
 #renderTarget {
-  cursor: move;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  right: 0px;
-  bottom: 0px;
+  cursor: move;  
 }
 
 #fileLoader {
@@ -76,7 +69,8 @@ body {
   overflow: hidden;
   position: absolute;
 }
-#fileLoader + label {
+
+#fileLoader+label {
   background: none;
   box-shadow: none;
   border: 1px solid #bfbcbc;
@@ -90,8 +84,9 @@ body {
   cursor: pointer;
   opacity: 0.6;
 }
+
 /*#fileLoader:focus + label,*/
-#fileLoader + label:hover {
+#fileLoader+label:hover {
   background-color: rgba(0, 188, 212, 0.6);
 }
 
@@ -103,7 +98,6 @@ body {
   padding: 0px 10px;
   user-select: none;
   top: 30px;
-  z-index: 1;
 }
 
 #controls input[type="checkbox"] {
@@ -120,16 +114,20 @@ section#params {
   overflow-y: scroll;
   padding: 0;
 }
-#paramsTable{
+
+#paramsTable {
   display: flex;
   margin-bottom: 20px;
 }
+
 #paramsTable table {
   border-collapse: collapse;
 }
+
 #paramsTable td {
   padding: 1px 20px 5px 4px;
 }
+
 #paramsTable td.caption {
   vertical-align: baseline;
   font-weight: bold;
@@ -137,121 +135,126 @@ section#params {
   padding: 1px 4px 5px 20px;
   text-align: right;
 }
-#paramsTable h1{
+
+#paramsTable h1 {
   margin-bottom: 6px;
   margin-top: 6px;
   font-size: medium;
 }
+
 #paramsTable h1 {
   margin: 0px;
   font-size: 1.3em;
 }
+
 #paramsTable .groupTitle {
   border-top: 1px solid #bfbcbc;
   cursor: pointer;
   background: linear-gradient(180deg, #00000014, transparent);
 }
+
 #paramsTable .groupTitle td.caption {
   text-align: left;
   padding: 4px 10px 5px;
 }
+
 #paramsTable .groupTitle:hover {
   background: #dceeff;
 }
-#paramsTable .groupTitle td:nth-child(2){
+
+#paramsTable .groupTitle td:nth-child(2) {
   float: right;
 }
+
 #paramsTable .groupTitle .icon {
   vertical-align: middle;
 }
-#paramsTable .groupTitle.closed .icon-open{
-  display: none;
-}
-#paramsTable .groupTitle.open .icon-closed{
+
+#paramsTable .groupTitle.closed .icon-open {
   display: none;
 }
 
-#paramsTable .controlsLine{
+#paramsTable .groupTitle.open .icon-closed {
+  display: none;
+}
+
+#paramsTable .controlsLine {
   padding-top: 10px;
 }
+
 span#paramsControls {
   display: block;
   text-align: right;
   padding: 3px 20px 10px;
 }
+
 #paramsTable tr.controlsLine:first-child td {
-   padding-top: 14px;
+  padding-top: 14px;
 }
 
-#busy{
+#busy {
   position: absolute;
   color: black;
 }
 
-#status{
-  position: absolute;
+.status {
   color: red;
-  top: 60px;
-  left: 0;
-  padding:  20px;
-  z-index: 1;
+  padding: 20px;
 }
 
-#stacktrace ul{
+#stacktrace ul {
   padding: 0px 0px 0px 15px;
   margin: 0px;
 }
 
-#container{
+#container {
   position: relative;
   height: 100%;
   width: 100%;
 }
 
-h3 {
-  margin: auto;
-}
-
 #header {
   box-sizing: border-box;
   position: absolute;
-  padding: 0px 10px;
   color: var(--main-text-color);
   width: 100%;
   display: inline-flex;
-  z-index: 1;
+  display: flex;
+  flex: 1;
 }
+
 #jscadName {
-  margin: 5px 5px 5px 0px;
   text-transform: capitalize;
+  padding: 8px;
 }
-#designName {
-  margin: 5px 5px 5px 5px;
-}
+
 #io {
   margin: 5px 5px 5px 5px;
 }
+
 #exportFormats {
   margin: 0px 5px 0px 5px;
   opacity: 0.6;
 }
 
-#toolbar {
-  position: absolute;
-  right: 10px;
-  top: 5px;
-  z-index: 1;
+.bar {
+  display: flex;
 }
-#toolbar button {
+
+.bar button {
   border-color: white;
 }
+
+.bar button:hover {
+  box-shadow: 0px -1px 5px 0.5px rgba(0, 0, 0, 0.17);
+}
+
 
 section {
   padding: 20px;
   box-shadow: 5px 5px 7px 2px rgba(0, 0, 0, 0.17);
   overflow: auto;
   color: var(--main-text-color);
-  z-index: 10;
   border: 1px solid #aaa;
 }
 
@@ -292,23 +295,40 @@ section.popup-menu ul {
   display: table;
   padding-inline: 0px;
 }
+
 #options fieldset label {
   display: table-row;
 }
+
 #options fieldset input {
   display: table-row;
   align-self: flex-end;
 }
+
 #shortcuts {
   padding: 5px;
 }
 
+.main-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-and-viewer {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+
 #editor {
-  bottom: 10px;
-  max-height: none;
   padding: 0px;
-  font-size: 0.9em;
-  width: 50%;
 }
 
 textarea {
@@ -368,7 +388,7 @@ button {
   opacity: 0.6;
 }
 
-button > svg {
+button>svg {
   vertical-align: middle;
 }
 
@@ -376,15 +396,13 @@ button:hover svg {
   stroke: rgb(0, 153, 255);
 }
 
-#toolbar button:hover {
-  box-shadow: 0px -1px 5px 0.5px rgba(0, 0, 0, 0.17);
+
+button:hover {
+  background-color: rgba(0, 188, 212, 0.6);
+  ;
 }
 
-button:hover{
-  background-color:rgba(0, 188, 212, 0.6);;
-}
-
-input[type="button"]{
+input[type="button"] {
   box-shadow: none;
   border-color: black;
   border-radius: 0px;
@@ -393,54 +411,63 @@ input[type="button"]{
   outline: none;
   border: 1px solid;
   opacity: 0.6;
-}  
-input[type="button"]:hover{
-  background-color:rgba(0, 188, 212, 0.6);
+}
+
+input[type="button"]:hover {
+  background-color: rgba(0, 188, 212, 0.6);
 }
 
 input[type="checkbox"] {
   opacity: 0.5;
 }
 
-input[type="checkbox"]:hover{
-  background-color:rgba(0, 188, 212, 0.6);
+input[type="checkbox"]:hover {
+  background-color: rgba(0, 188, 212, 0.6);
 }
 
 /*themes ?? not sure, not used yet*/
-.light{
-  color:black;
+.light {
+  color: black;
 }
-.dark{
-  color:white;
+
+.dark {
+  color: white;
 }
+
 #appUpdates {
   visibility: visible;
 }
-#appUpdates a{
-  text-decoration:none;
+
+#appUpdates a {
+  text-decoration: none;
 }
 
-.shortcutCommand.error{
-  color:red;
-}
-
-input.error::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
-  color: red;
-  opacity: 1; /* Firefox */
-}
-
-#shortcuts .error input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+.shortcutCommand.error {
   color: red;
 }
 
-#shortcuts .error input::-ms-input-placeholder { /* Microsoft Edge */
+input.error::placeholder {
+  /* Chrome, Firefox, Opera, Safari 10.1+ */
+  color: red;
+  opacity: 1;
+  /* Firefox */
+}
+
+#shortcuts .error input:-ms-input-placeholder {
+  /* Internet Explorer 10-11 */
+  color: red;
+}
+
+#shortcuts .error input::-ms-input-placeholder {
+  /* Microsoft Edge */
   color: red;
 }
 
 .icon {
   padding: 0px;
 }
-.icon svg{
+
+.icon svg {
   width: 16px;
   height: 16px;
 }
@@ -451,4 +478,154 @@ input.error::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
   right: 1rem;
   color: gray;
   user-select: none;
+}
+
+
+.menu-bar {
+  display: flex;
+  padding: 4px;
+  border-bottom: 1px solid #ccc;
+  background: #f9f9f9cc;
+}
+
+.menu-bar button {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-bar button:hover {
+  background-color: #eee;
+}
+
+.menu-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.menuitem {
+  display: flex;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+
+.menuitem-label {
+  padding: 8px;
+  flex: 1;
+  /*this pushes the shortcut to the right */
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-content: center;
+}
+
+.menuitem-check-area {
+  width: 24px;
+  align-items: stretch;
+}
+
+.menuitem:checked>.menuitem-check-area {
+  width: 24px;
+  align-items: stretch;
+}
+
+
+.menu-shortcut {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  /* alignement propre des chiffres */
+  letter-spacing: .02em;
+  color: #6b7280;
+
+  /* Réserve une largeur identique pour tous les items: ajuste selon tes besoins */
+  padding-left: 1em;
+  /* empêche le retour à la ligne */
+  white-space: nowrap;
+  font-size: small;
+  align-content: center;
+  padding: 8px;
+}
+
+
+.dropdown-menu {
+  background: white;
+  border: 1px solid #ccc;
+  min-width: 150px;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  display: none;
+  position: absolute;
+  flex-direction: column;
+  z-index: 2;
+}
+
+
+.menuitem:hover,
+.menuitem.selected {
+  background-color: #eee;
+}
+
+.submenu-wrapper {
+  position: relative;
+}
+
+.dropdown-submenu {
+  left: 100%;
+  top: 0;
+  z-index: 3;
+}
+
+#tooltip {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #333;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  z-index: 10;
+}
+
+.title-area {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  justify-content: center;
+  align-self: center;
+  font-weight: 800;
+  align-items: center;
+}
+
+#designName {
+  margin: 5px 5px 5px 5px;
+  color: #444;
+  padding: 6px 12px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  font-weight: 300;
+}
+
+.vertical-separator {
+  width: 8px;
+  min-width: 8px;
+  cursor: col-resize;
+  background: #ccc;
+  user-select: none;
+  touch-action: none;
+  /* important for pointer events on touch screen */
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.fit {
+  width: 100%;
+  height: 100%
 }

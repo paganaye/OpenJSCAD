@@ -1,3 +1,4 @@
+const { main } = require('@popperjs/core')
 const html = require('nanohtml')
 
 const dom = (state, i18n, paramsCallbacktoStream, editorCallbackToStream) => {
@@ -10,12 +11,13 @@ const dom = (state, i18n, paramsCallbacktoStream, editorCallbackToStream) => {
   const status = require('./status')(state, i18n)
   const help = require('./help')(state, i18n)
 
-  const io = require('./io')(state, i18n)
+  // const io = require('./io')(state, i18n)
   const editor = require('./editor').editorWrapper(state, editorCallbackToStream, i18n)
-  const toolBar = require('./toolbar')(state, i18n)
 
+  const verticalSeparator = require('./verticalSeparator')(state, i18n)
   const viewer = require('./viewer')(state, i18n)
-  const viewerControls = require('./viewerControls')(state, i18n)
+  const tooltips = require('./tooltips')(state, i18n);
+  const mainmenu = require('./mainmenu')(state, i18n);
 
   if (state.themes && state.themes.themeSettings) {
     // set the global CSS variables (theme)
@@ -27,35 +29,23 @@ const dom = (state, i18n, paramsCallbacktoStream, editorCallbackToStream) => {
 
   const output = html`
   <div id='container'>
-    <div id='header'>
-      <span id='jscadName'>
-        <h3>JSCAD</h3>
-      </span>
-      <span id='designName'>
-        <h3>${state.design.name}</h3>
-      </span>
-      ${io}
+    <div class="main-area">
+      ${mainmenu}
+      ${status}
+      <div class="editor-and-viewer">
+        <div class="panel">
+          ${editor}
+        </div>
+        ${verticalSeparator}
+        <div class="panel">
+          ${viewer}
+        </div>
+      </div>
     </div>
-
-    ${toolBar}
-    ${viewerControls}
-
-    <!-- bare bones essentials -->
-    <!--Status information/errors-->
-    ${status}
-
-    <!--Viewer-->
-    ${viewer}
-
-    <!--Params-->
     ${parameters}
-    <!-- Options Popup -->
     ${options}
-    <!-- Editor Popup -->
-    ${state.activeTool === 'editor' ? editor : ''}
-    <!-- Help Popup -->
     ${help}
-
+    ${tooltips}
   </div>
   `
 

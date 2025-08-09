@@ -1,6 +1,7 @@
 const html = require('nanohtml')
 
 const CodeMirror = require('codemirror')
+const { edit } = require('brace')
 require('codemirror/mode/javascript/javascript')
 require('codemirror/addon/hint/javascript-hint')
 
@@ -30,16 +31,13 @@ const createFileTree = (editor) => {
 /*
  * Create a HTML wrapper for the editor (single instance)
  */
-const createWrapper = (state, callbackToStream) => {
+const getEditorWrapper = (state, callbackToStream) => {
   if (!wrapper) {
     wrapper = html`
-    <section class='popup-menu' id='editor' key='editor' style='visibility:${state.activeTool === 'editor' ? 'visible' : 'hidden'}'>
+    <div id='editor' key='editor' class='fit'>
     <textarea>
     </textarea>
-    <p style='position:absolute;top:0rem;right:1rem;color:gray;user-select:none'>
-      Press 'shift + enter' to render!
-    </p>
-    </section>
+    </div>
     `
     wrapper.onkeydown = (e) => e.stopPropagation()
     wrapper.onkeyup = (e) => e.stopPropagation()
@@ -60,23 +58,6 @@ const createWrapper = (state, callbackToStream) => {
     link.rel = 'stylesheet'
     link.href = './css/codemirror.css'
     head.appendChild(link)
-  }
-  return wrapper
-}
-
-/*
- * Create the editor wrapper for handling changes to file contents.
- *
- * Note: Only the contents of a single file are loaded into the editor. No projects.
- * Note: Only the contents of javascript files are loaded into the editor. No external formats.
- */
-const editorWrapper = (state, editorCallbackToStream) => {
-  const el = createWrapper(state, editorCallbackToStream)
-
-  // and adjust the state
-  if (state.activeTool === 'editor') {
-    el.style.visibility = 'visible'
-    el.focus()
 
     let compileShortcut = state.shortcuts.find((shortcut) => shortcut.args === 'reevaluate')
     if (!compileShortcut) compileShortcut = { args: 'Shift-Enter' }
@@ -102,14 +83,30 @@ const editorWrapper = (state, editorCallbackToStream) => {
 
     editor.focus()
     editor.scrollIntoView({ line: 0, ch: 0 })
-    // workaround to make content appear without clicking the editor after loading an example
-    // call the refresh in a setTimeout to force js to run it in the next global event loop
-    setTimeout(() => editor.refresh(), 0)
-  } else {
-    el.style.visibility = 'hidden'
-  }
 
-  // and adjust the contents if any
+  }
+  // We had a subtle issue here where the editor would be move to a new element but the new element was then discarded. 
+  // The trick is to return a stub, and only replace it with our code editor when the stub is being used for real.
+  let result = html`<div id="editor-wrapper-stub"></div>`
+  setTimeout(() => {
+    if (result.isConnected) {
+      result.parentNode.replaceChild(wrapper, result);
+      setTimeout(() => editor && editor.refresh());
+    }
+  });
+  return result;
+
+}
+
+/*
+ * Create the editor wrapper for handling changes to file contents.
+ *
+ * Note: Only the contents of a single file are loaded into the editor. No projects.
+ * Note: Only the contents of javascript files are loaded into the editor. No external formats.
+ */
+const editorWrapper = (state, editorCallbackToStream) => {
+
+  const editorWrapper = getEditorWrapper(state, editorCallbackToStream)
   if (state.design && state.design.filesAndFolders) {
     if (state.design.filesAndFolders.length === 1) {
       const file0 = state.design.filesAndFolders[0]
@@ -129,7 +126,7 @@ const editorWrapper = (state, editorCallbackToStream) => {
     }
   }
 
-  return el
+  return editorWrapper;
 }
 
 module.exports = {

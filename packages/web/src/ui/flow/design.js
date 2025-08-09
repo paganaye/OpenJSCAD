@@ -10,6 +10,25 @@ const reducers = require('./reducers')
 
 const jsonCompare = (first, second) => JSON.stringify(first) === JSON.stringify(second)
 
+function liveEvents(sources, selector, eventName, root = document) {
+  const viaDriver$ = sources.dom
+    .select(selector)
+    .events(eventName)
+    .recoverWith(() => most.never());
+
+  const viaDoc$ = most.fromEvent(eventName, root, true)
+    .map(ev => {
+      const match = ev.target && ev.target.closest ? ev.target.closest(selector) : null;
+      return match
+        ? { event: ev, currentTarget: match, target: ev.target, type: ev.type }
+        : null;
+    })
+    .filter(Boolean);
+
+  return most.mergeArray([viaDriver$, viaDoc$]).multicast();
+}
+
+
 const actions = ({ sources }) => {
   const initialize$ = most.just({})
     .thru(withLatestFrom(reducers.initialize, sources.state))
@@ -57,7 +76,7 @@ const actions = ({ sources }) => {
       }),
 
     // load example from click
-    sources.dom.select('.example').events('click')
+    liveEvents(sources, '.example', 'mousedown')
       .map((event) => event.target.dataset.path)
       .map((url) => {
         const urlData = new URL(url)
@@ -142,7 +161,7 @@ const actions = ({ sources }) => {
       .filter((state) => state.design.solids !== undefined)
       .map((state) => state.design.solids)
       .skipRepeatsWith(jsonCompare)
-      // .map(reducers.requestWriteCachedGeometry)
+    // .map(reducers.requestWriteCachedGeometry)
   ])
     .thru(withLatestFrom(reducers.requestWriteCachedGeometry, sources.state))
     .map((payload) => Object.assign({}, { type: 'write', id: 'cachedGeometry', sink: payload.origin }, payload))
@@ -167,7 +186,7 @@ const actions = ({ sources }) => {
     sources.fs
       .filter((res) => res.type === 'read' && res.id === 'loadCachedGeometry' && res.data)
       .map((raw) => {
-        const deserialize = () => {}
+        const deserialize = () => { }
         const lookup = deserialize(raw.data)
         return { solids: undefined, lookupCounts: undefined, lookup }
       })

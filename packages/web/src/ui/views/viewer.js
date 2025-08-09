@@ -23,6 +23,7 @@ let panDelta = [0, 0]
 let zoomDelta = 0
 let zoomToFit = false
 let updateView = true
+let resizeObserver;
 
 const grid = { // command to draw the grid
   visuals: {
@@ -49,8 +50,7 @@ let prevSolids
 let prevColor = []
 
 const viewer = (state, i18n) => {
-  const el = html`<canvas id='renderTarget'> </canvas>`
-
+  const el = html`<canvas id='renderTarget' class='fit'> </canvas>`
   if (!render) {
     const options = setup(el)
     if (options.error) return html`<b style="color:red; background:white; position:fixed; z-index:10; top:50%">${options.error}</b>`
@@ -60,6 +60,18 @@ const viewer = (state, i18n) => {
     const gestures = pointerGestures(el)
 
     window.addEventListener('resize', (evt) => { updateView = true })
+
+    let roPending = false
+    resizeObserver = new ResizeObserver(() => {
+      if (roPending) return
+      roPending = true
+      requestAnimationFrame(() => {
+        resize(el)          // réutilise votre fonction existante
+        updateView = true   // force un render au prochain frame
+        roPending = false
+      })
+    })
+    resizeObserver.observe(el)
 
     // rotate & pan
     gestures.drags
@@ -136,9 +148,9 @@ const viewer = (state, i18n) => {
         resize(el)
         render(viewerOptions)
       }
-
       window.requestAnimationFrame(updateAndRender)
     }
+
     window.requestAnimationFrame(updateAndRender)
   } else {
     // only generate entities when the solids change

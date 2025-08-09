@@ -110,8 +110,11 @@ const makeJscad = async (targetElement, options) => {
   // increase the count of jscad instances in this page
   instances += 1
 
-  setTimeout(() => { document.getElementById('toggleAxes').click() }, 100)
-  setTimeout(() => { document.getElementById('toggleAxes').click() }, 200)
+  let axes = document.getElementById('toggleAxes');
+  if (axes) {
+    setTimeout(() => { axes.click() }, 100)
+    setTimeout(() => { axes.click() }, 200)
+  }
 
   // we return a function to allow setting/modifying params
   const mainParams = callbackToObservable()
